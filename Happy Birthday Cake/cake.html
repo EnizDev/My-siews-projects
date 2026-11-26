@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Lovie!</title>
+    <style>
+      body {
+        background-color: #000000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 100vh;
+        margin: 0;
+        padding: 30px 20px;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        overflow-x: hidden;
+        color: #f5f0e8;
+      }
+
+      /* Cake Container */
+      .cake-container {
+        position: relative;
+        width: 200px;
+        height: 140px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        margin-bottom: 20px;
+      }
+
+      /* Candle */
+      .candle {
+        width: 10px;
+        height: 35px;
+        background-color: #fff;
+        border-radius: 5px;
+        position: relative;
+        animation: dropIn 0.8s ease-out forwards;
+        z-index: 10;
+      }
+
+      /* Flame */
+      .flame {
+        width: 12px;
+        height: 20px;
+        background-color: #ffcc00;
+        border-radius: 50% 50% 20% 20%;
+        position: absolute;
+        top: -22px;
+        left: -1px;
+        box-shadow:
+          0 0 10px #ff9900,
+          0 0 20px #ff3300;
+        animation: flicker 0.6s infinite alternate;
+      }
+
+      /* Cake Layers */
+      .layer {
+        background-color: #8c5344;
+        border-radius: 10px;
+        position: relative;
+        animation: dropIn 0.6s ease-out forwards;
+      }
+
+      .layer-top {
+        width: 120px;
+        height: 30px;
+        margin-bottom: -5px;
+        z-index: 3;
+        animation-delay: 0.2s;
+      }
+
+      .layer-middle {
+        width: 150px;
+        height: 35px;
+        margin-bottom: -5px;
+        z-index: 2;
+        animation-delay: 0.4s;
+      }
+
+      .layer-bottom {
+        width: 180px;
+        height: 40px;
+        z-index: 1;
+        animation-delay: 0.6s;
+      }
+
+      /* Frosting drips */
+      .frosting {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 15px;
+        background-color: #ffffff;
+        border-radius: 10px 10px 5px 5px;
+      }
+
+      .frosting::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 10px;
+        width: 15px;
+        height: 12px;
+        background-color: #ffffff;
+        border-radius: 0 0 10px 10px;
+        box-shadow:
+          25px 2px 0 #ffffff,
+          55px 4px 0 #ffffff,
+          85px 1px 0 #ffffff,
+          110px 3px 0 #ffffff;
+      }
+
+      /* 1. Pixel Drift Title Container */
+      .pixel-text-container {
+        position: relative;
+        width: 100%;
+        max-width: 650px;
+        height: 70px;
+        margin-bottom: 10px;
+      }
+
+      #pixelCanvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* 2. Text String Physics Message Container */
+      #messageContainer {
+        position: relative;
+        width: 100%;
+        max-width: 620px;
+        height: 280px;
+        margin-top: 10px;
+        box-sizing: border-box;
+      }
+
+      /* Animations */
+      @keyframes dropIn {
+        0% {
+          transform: translateY(-200px);
+          opacity: 0;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes flicker {
+        0% {
+          transform: scale(1) rotate(-2deg);
+          opacity: 0.9;
+        }
+        100% {
+          transform: scale(1.1) rotate(2deg);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Cake Section -->
+    <div class="cake-container">
+      <div class="candle"><div class="flame"></div></div>
+      <div class="layer layer-top"><div class="frosting"></div></div>
+      <div class="layer layer-middle"></div>
+      <div class="layer layer-bottom"></div>
+    </div>
+
+    <!-- Animation 1: Pixel Drift Particle Text -->
+    <div class="pixel-text-container">
+      <canvas id="pixelCanvas"></canvas>
+    </div>
+
+    <!-- Animation 2: Text String Physics Unravelling Message -->
+    <div id="messageContainer"></div>
+
+    <script>
+      /* ==========================================
+       ANIMATION 1: PIXEL DRIFT (HAPPY BIRTHDAY)
+       ========================================== */
+      const pCanvas = document.getElementById("pixelCanvas");
+      const pCtx = pCanvas.getContext("2d");
+
+      const titleText = "HAPPY BIRTHDAY";
+      const colors = ["#FFFFFF", "#F9731A", "#FFFFFF", "#FF5733"];
+      let particles = [];
+      let mouse = { x: -9999, y: -9999, active: false };
+
+      function resizePixelCanvas() {
+        pCanvas.width = pCanvas.parentElement.clientWidth;
+        pCanvas.height = pCanvas.parentElement.clientHeight;
+        initParticles();
+      }
+
+      function initParticles() {
+        particles = [];
+        const offCanvas = document.createElement("canvas");
+        offCanvas.width = pCanvas.width;
+        offCanvas.height = pCanvas.height;
+        const offCtx = offCanvas.getContext("2d");
+
+        let fontSize = Math.min(pCanvas.width / 10, 42);
+        offCtx.font = `700 ${fontSize}px sans-serif`;
+        offCtx.textAlign = "center";
+        offCtx.textBaseline = "middle";
+        offCtx.fillStyle = "#fff";
+        offCtx.fillText(titleText, pCanvas.width / 2, pCanvas.height / 2);
+
+        const imgData = offCtx.getImageData(
+          0,
+          0,
+          pCanvas.width,
+          pCanvas.height,
+        ).data;
+        const step = 4;
+
+        for (let y = 0; y < pCanvas.height; y += step) {
+          for (let x = 0; x < pCanvas.width; x += step) {
+            const index = (y * pCanvas.width + x) * 4;
+            if (imgData[index + 3] > 128) {
+              const angle = Math.random() * Math.PI * 2;
+              const radius = Math.max(pCanvas.width, pCanvas.height) * 0.4;
+              particles.push({
+                ox: x,
+                oy: y,
+                x: pCanvas.width / 2 + Math.cos(angle) * radius,
+                y: pCanvas.height / 2 + Math.sin(angle) * radius,
+                vx: 0,
+                vy: 0,
+                color: colors[Math.floor(Math.random() * colors.length)],
+              });
+            }
+          }
+        }
+      }
+
+      pCanvas.addEventListener("pointermove", (e) => {
+        const rect = pCanvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+        mouse.active = true;
+      });
+
+      pCanvas.addEventListener("pointerleave", () => {
+        mouse.active = false;
+      });
+
+      window.addEventListener("resize", () => {
+        resizePixelCanvas();
+      });
+      resizePixelCanvas();
+
+      function animatePixelDrift() {
+        pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          let p = particles[i];
+          let dx = p.ox - p.x;
+          let dy = p.oy - p.y;
+          p.vx += dx * 0.08;
+          p.vy += dy * 0.08;
+          p.vx *= 0.8;
+          p.vy *= 0.8;
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (mouse.active) {
+            let mdx = p.x - mouse.x;
+            let mdy = p.y - mouse.y;
+            let dist = Math.hypot(mdx, mdy);
+            if (dist < 40 && dist > 0) {
+              let force = (1 - dist / 40) * 12;
+              p.x += (mdx / dist) * force;
+              p.y += (mdy / dist) * force;
+            }
+          }
+          pCtx.fillStyle = p.color;
+          pCtx.fillRect(p.x, p.y, 8, 8);
+        }
+        requestAnimationFrame(animatePixelDrift);
+      }
+      requestAnimationFrame(animatePixelDrift);
+
+      /* ==========================================
+       ANIMATION 2: TEXT STRING PHYSICS (MESSAGE)
+       ========================================== */
+      const container = document.getElementById("messageContainer");
+      const messageText = `Happy birthday to my babyyyyyyyy ❤️🥹🎂💕 My love, my papi, my favourite person.
+I pray this new age brings you so much joy, peace, success, and everything your heart desires.
+You deserve all the beautiful things this life has to offer, and I hope you never forget how special you are to me.
+🥹❤️ Thank you for being you, for making me smile, and for being such an important part of my life.
+I pray God protects you, guides you, blesses the works of your hands, and gives you countless reasons to smile every day.
+May this new chapter be filled with answered prayers, new opportunities, and beautiful memories.
+I love you so much papi, and I hope your day is as amazing and special as you are to me. Happy birthday once again, my baby! 😭❤️🎉😘💕`;
+
+      const mCanvas = document.createElement("canvas");
+      const mCtx = mCanvas.getContext("2d");
+      const msgFontSize = 15;
+      const msgFontFamily = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
+      mCtx.font = `500 ${msgFontSize}px ${msgFontFamily}`;
+
+      const lineHeight = msgFontSize * 1.4;
+      const columnWidth = 600;
+
+      const chars = Array.from(messageText);
+      const widths = chars.map((ch) =>
+        ch === "\n" ? 0 : mCtx.measureText(ch).width,
+      );
+
+      let positions = [];
+      let x = 0,
+        line = 0;
+
+      for (let i = 0; i < chars.length; i++) {
+        const w = widths[i];
+        if (chars[i] === "\n") {
+          positions.push({ x, y: line * lineHeight, w: 0, line });
+          x = 0;
+          line++;
+          continue;
+        }
+        if (chars[i] === " " && x > 0) {
+          let wordW = 0;
+          for (
+            let j = i + 1;
+            j < chars.length && chars[j] !== " " && chars[j] !== "\n";
+            j++
+          ) {
+            wordW += widths[j];
+          }
+          if (x + w + wordW > columnWidth) {
+            positions.push({ x, y: line * lineHeight, w, line });
+            x = 0;
+            line++;
+            continue;
+          }
+        } else if (x > 0 && x + w > columnWidth) {
+          x = 0;
+          line++;
+        }
+        positions.push({ x, y: line * lineHeight, w, line });
+        x += w;
+      }
+
+      const letters = positions.map((p, i) => {
+        const span = document.createElement("span");
+        span.textContent = chars[i] === "\n" ? "" : chars[i];
+        span.style.position = "absolute";
+        span.style.left = "0";
+        span.style.top = "0";
+        span.style.font = `500 ${msgFontSize}px ${msgFontFamily}`;
+        span.style.color = "#F5F0E8";
+        span.style.whiteSpace = "pre";
+        span.style.willChange = "transform";
+        container.appendChild(span);
+
+        // Initial unravelling scatter position (spring simulation start)
+        return {
+          ox: p.x,
+          oy: p.y,
+          x: p.x + (Math.random() - 0.5) * 200,
+          y: p.y + (Math.random() - 0.5) * 150 - 100,
+          vx: 0,
+          vy: 0,
+          element: span,
+        };
+      });
+
+      let stringProgress = 0;
+      function animateTextString() {
+        if (stringProgress < 1) stringProgress += 0.012;
+
+        letters.forEach((l) => {
+          // Spring physics pulling letters back to their original ordered positions
+          const ax = (l.ox - l.x) * 0.12;
+          const ay = (l.oy - l.y) * 0.12;
+
+          l.vx = (l.vx + ax) * 0.85;
+          l.vy = (l.vy + ay) * 0.85;
+
+          l.x += l.vx;
+          l.y += l.vy;
+
+          l.element.style.transform = `translate(${l.x}px, ${l.y}px)`;
+        });
+
+        requestAnimationFrame(animateTextString);
+      }
+      requestAnimationFrame(animateTextString);
+    </script>
+  </body>
+</html>

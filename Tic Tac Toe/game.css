@@ -1,0 +1,49 @@
+body{
+    background-color:slategray ;
+    text-align: center;
+    background-image: url('pictures/background image.jpg') ;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+}
+form{
+    text-align: center;
+    padding: 1px;
+}
+input{
+    padding: 10px;
+}
+@media (max-width:699px) {
+    body{
+        background-color: rgb(119, 182, 207);
+    }
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 5px;
+    justify-content: center;
+    margin: 0 auto 20px auto;
+
+}
+
+.cell {
+    background-color: skyblue;
+    border: 2px solid white;
+    border-radius: 8px;
+    font-size: 2.5rem;
+    font-weight: bold;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+.cell:hover{
+    background-color: #c46565;
+}
+.cell:active{
+    transform: scale(0.95);
+}

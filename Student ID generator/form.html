@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student ID Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="form.css" />
+  </head>
+  <body>
+
+<div class="aura-bg">
+        <div class="aura-layer-1"></div>
+        <div class="aura-layer-2"></div>
+
+        <div class="aura-content">
+
+    <div id="formPage">
+     <marquee><h1>WELCOME</h1></marquee>
+      <h2>Student ID Card Registration Form</h2>
+
+      <form id="registrationForm">
+        <label for="inputName">Name:</label>
+        <input
+          type="text"
+          id="inputName"
+          placeholder="Enter your name"
+          required
+        /><br /><br />
+
+        <label for="inputEmail">Email:</label>
+        <input
+          type="text"
+          id="inputEmail"
+          placeholder="Enter your email"
+          required
+        /><br /><br />
+
+        <label for="inputMatric">Matric No:</label>
+        <input
+          type="text"
+          id="inputMatric"
+          placeholder="Enter your matric no"
+          required
+        /><br /><br />
+
+        <label for="inputCourse">Course:</label>
+        <input
+          type="text"
+          id="inputCourse"
+          placeholder="Enter your course"
+          required
+        /><br /><br />
+
+        <label for="inputPhoto">Upload Photo:</label>
+        <input type="file" id="inputPhoto" accept="image/*" required /><br /><br />
+
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="male" />Male
+        <input type="radio" name="gender" value="female" />Female
+      <br><br>
+        <button type="submit" class="submit-bnt">Submit</button>
+        </div>
+      </form>
+    </div>
+
+
+    <div id="idCardPage" class="card hidden">
+      <h1>STUDENT ID CARD</h1>
+      <hr/>
+
+
+      <div class="image">
+  <img id="cardImage" src="IMG_6114.JPG" alt="Student Photo" />
+          </div>
+
+
+      <div class="info">
+        <div class="row" class="icon">
+          <i class="fa-solid fa-user"></i>
+          <span class="label"><i></i>Name:</span>
+          <span class="value" id="cardName"> Ifedolapo Eniola</span>
+        </div>
+        <hr/>
+        <div class="row">
+           <i class="fa-solid fa-hashtag"></i>
+          <span class="label">Matric No:</span>
+          <span class="value" id="cardMatric">N/CS/25/1456</span>
+        </div>
+        <hr>
+        <div class="row">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span class="label">Department:</span>
+          <span class="value" id="cardDept">Computer Science</span>
+        </div>
+        <hr>
+        <div class="row">
+           <i class="fa-solid fa-building-columns"></i>
+          <span class="label">Institution:</span>
+          <span class="value">Ifo Collage Of Management And Technology</span>
+        </div>
+        <hr>
+      </div>
+    </div>
+  </body>
+  <script src="form.js"></script>
+</html>

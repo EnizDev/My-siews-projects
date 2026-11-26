@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="game.css">
+        <title>Tic Tac Toe Game</title>
+    </head>
+    <body>
+        <h1>Tic Tac Toe</h1> 
+        <form id="game-form">
+            <div>
+                <label for="player-x">Player X:</label>
+                <input autofocus type="text" id="player-x" name="playerx" placeholder="Player X Name" required> </div>
+                 <br>
+                <div>
+                <label for="player-o">Player O:</label>
+                <input type="text" id="player-o" name="playero" placeholder="player O Name" required></div><br>
+ <h2><button type="submit" id="start-btn">Start Game</button></h2>
+</form>
+<div id="game-screen" style="display: none;">
+  <h2 id="status-message"></h2>
+<div id="board">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+            </div>
+        <button type="button" id="restart-btn">Restart Game</button>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

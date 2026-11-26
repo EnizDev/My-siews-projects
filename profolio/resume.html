@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Resume - Web Developer</title>
+  <style>
+    :root {
+      --bg-primary: #f8f9fa;
+      --bg-card: #ffffff;
+      --text-primary: #212529;
+      --text-secondary: #6c757d;
+      --accent: #2a9d8f;
+      --border: #e9ecef;
+    }
+
+    body.dark-mode {
+      --bg-primary: #121212;
+      --bg-card: #1e1e1e;
+      --text-primary: #f8f9fa;
+      --text-secondary: #a0a0a0;
+      --accent: #48cae4;
+      --border: #333333;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .theme-toggle {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    section {
+      margin-top: 30px;
+      background: var(--bg-card);
+      padding: 24px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    h2 {
+      color: var(--accent);
+      margin-top: 0;
+    }
+
+    .skills-filter {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-primary);
+    }
+
+    @media print {
+      .theme-toggle, .skills-filter {
+        display: none;
+      }
+      body {
+        background: white;
+        color: black;
+      }
+      section {
+        border: none;
+        padding: 0;
+        margin-top: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div>
+        <h1>Front-End Developer</h1>
+        <p style="color: var(--text-secondary);">HTML5 | CSS3 | JavaScript | Modern Web Standards</p>
+      </div>
+      <button class="theme-toggle" id="theme-btn">Toggle Dark Mode</button>
+    </header>
+
+    <!-- Interactive Project Showcase -->
+    <section>
+      <h2>Featured Projects</h2>
+      <div class="skills-filter">
+        <button class="filter-btn active" onclick="filterProjects('all')">All</button>
+        <button class="filter-btn" onclick="filterProjects('js')">JavaScript</button>
+        <button class="filter-btn" onclick="filterProjects('html-css')">HTML/CSS</button>
+      </div>
+
+      <div class="project-grid">
+        <div class="project-card" data-category="js">
+          <h3>Tic-Tac-Toe App</h3>
+          <p>Dynamic 2-player game with player name registration, color highlights, and turn logic.</p>
+        </div>
+        <div class="project-card" data-category="html-css">
+          <h3>SHU Footwear E-Commerce</h3>
+          <p>Product page showcase for handmade footwear highlighting prices and production lead times.</p>
+        </div>
+        <div class="project-card" data-category="js">
+          <h3>Interactive Web Resume</h3>
+          <p>Responsive online resume featuring light/dark mode toggles and dynamic filtering.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section>
+      <h2>Education & Technical Training</h2>
+      <p><strong>Web Development Curriculum</strong> | <em>Present</em></p>
+      <ul>
+        <li>Frontend Development: Structured layout, DOM manipulation, state management using Vanilla JS.</li>
+        <li>Version Control & Workflow: Git branching, repository management, and structured training logbooks.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    // Dark/Light Mode Switch
+    const themeBtn = document.getElementById('theme-btn');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+    });
+
+    // Project Filter Logic
+    function filterProjects(category) {
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

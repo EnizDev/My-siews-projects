@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SHU — Maker Workshop Dashboard</title>
+    <link rel="stylesheet" href="drink.css" />
+    <style>
+      .maker-container {
+        max-width: 700px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+      .maker-box {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        display: flex;
+        flex-direction: column;
+        height: 75vh;
+      }
+      .maker-header {
+        background: #1d2b33;
+        color: white;
+        padding: 16px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .maker-badge {
+        font-size: 12px;
+        color: #ffb703;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="aura-layer-1"></div>
+    <div class="aura-layer-2"></div>
+
+    <div class="maker-container">
+      <div class="maker-box">
+        <div class="maker-header">
+          <div>
+            <strong>SHU Maker Dashboard</strong><br />
+            <span class="maker-badge"
+              >● Private Workshop Inbox (Live Sync)</span
+            >
+          </div>
+          <button id="makerClear" class="chat-clear" type="button">
+            Clear Thread
+          </button>
+        </div>
+
+        <div id="makerMessages" class="chat-messages"></div>
+
+        <form id="makerForm" class="chat-form">
+          <input type="file" id="makerImageInput" accept="image/*" hidden />
+          <button
+            type="button"
+            id="makerUploadBtn"
+            class="upload-icon-btn"
+            title="Send Leather/Sample Photo"
+          >
+            📷
+          </button>
+          <input
+            id="makerInput"
+            type="text"
+            placeholder="Type your reply to the client..."
+            autocomplete="off"
+          />
+          <button type="submit">Send Reply</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const CHAT_KEY = "shuChatHistory";
+      const makerMessages = document.getElementById("makerMessages");
+      const makerForm = document.getElementById("makerForm");
+      const makerInput = document.getElementById("makerInput");
+      const makerImageInput = document.getElementById("makerImageInput");
+
+      let chatHistory = JSON.parse(localStorage.getItem(CHAT_KEY)) || [];
+
+      function saveChat() {
+        localStorage.setItem(CHAT_KEY, JSON.stringify(chatHistory));
+      }
+
+      function nowTime() {
+        return new Date().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      }
+
+      function renderMessages() {
+        makerMessages.innerHTML = "";
+        chatHistory.forEach(function (msg) {
+          const div = document.createElement("div");
+          // Flip alignment so Maker sees their own replies on the right, Client on the left
+          div.className = "msg " + (msg.from === "maker" ? "you" : "maker");
+
+          const label = document.createElement("small");
+          label.style.display = "block";
+          label.style.opacity = "0.7";
+          label.style.marginBottom = "4px";
+          label.textContent = msg.from === "maker" ? "You (Maker)" : "Client";
+          div.appendChild(label);
+
+          if (msg.text) {
+            const p = document.createElement("p");
+            p.style.margin = "0";
+            p.textContent = msg.text;
+            div.appendChild(p);
+          }
+
+          if (msg.image) {
+            const img = document.createElement("img");
+            img.src = msg.image;
+            img.alt = "Attachment";
+            div.appendChild(img);
+          }
+
+          const time = document.createElement("span");
+          time.className = "time";
+          time.textContent = msg.time;
+          div.appendChild(time);
+
+          makerMessages.appendChild(div);
+        });
+        makerMessages.scrollTop = makerMessages.scrollHeight;
+      }
+
+      function sendMakerReply(text, image = null) {
+        chatHistory.push({
+          from: "maker",
+          text: text,
+          image: image,
+          time: nowTime(),
+        });
+        saveChat();
+        renderMessages();
+      }
+
+      // Real-time sync when client sends a message from index.html
+      window.addEventListener("storage", function (event) {
+        if (event.key === CHAT_KEY) {
+          chatHistory = JSON.parse(event.newValue) || [];
+          renderMessages();
+        }
+      });
+
+      makerForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const text = makerInput.value.trim();
+        if (!text) return;
+        makerInput.value = "";
+        sendMakerReply(text);
+      });
+
+      document
+        .getElementById("makerUploadBtn")
+        .addEventListener("click", () => makerImageInput.click());
+
+      makerImageInput.addEventListener("change", function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const caption = makerInput.value.trim();
+          makerInput.value = "";
+          sendMakerReply(caption, ev.target.result);
+        };
+        reader.readAsDataURL(file);
+        makerImageInput.value = "";
+      });
+
+      document
+        .getElementById("makerClear")
+        .addEventListener("click", function () {
+          chatHistory = [];
+          saveChat();
+          renderMessages();
+        });
+
+      renderMessages();
+    </script>
+  </body>
+</html>
