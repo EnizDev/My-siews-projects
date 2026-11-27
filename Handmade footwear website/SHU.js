@@ -20,10 +20,85 @@ document.querySelectorAll(".collection").forEach(function (section) {
         if (show) visible++;
       });
 
-      emptyMsg.classList.toggle("show", visible === 0);
+      if (emptyMsg) {
+        emptyMsg.classList.toggle("show", visible === 0);
+      }
     });
   });
 });
+
+// ---------- 2. Interactive Shoe Detail Modal ----------
+const shoeModal = document.getElementById("shoeModal");
+const modalClose = document.getElementById("modalClose");
+const modalImg = document.getElementById("modalImg");
+const modalTag = document.getElementById("modalTag");
+const modalTitle = document.getElementById("modalTitle");
+const modalPrice = document.getElementById("modalPrice");
+const modalDesc = document.getElementById("modalDesc");
+const modalDays = document.getElementById("modalDays");
+const modalOrderBtn = document.getElementById("modalOrderBtn");
+
+let selectedShoeName = "";
+let selectedShoePrice = "";
+let selectedShoeColor = "Espresso Dark Brown";
+
+document.querySelectorAll(".card").forEach(function (card) {
+  card.addEventListener("click", function () {
+    const img = card.querySelector("img");
+    const tag = card.querySelector(".tag");
+    const title = card.querySelector("h3");
+    const price = card.querySelector(".card-info b");
+    const desc = card.querySelector(".card-info p");
+    const days = card.querySelector(".footer span");
+
+    selectedShoeName = title ? title.textContent.trim() : "Handmade Footwear";
+    selectedShoePrice = price ? price.textContent.trim() : "";
+
+    modalImg.src = img ? img.src : "";
+    modalImg.alt = selectedShoeName;
+    modalTag.textContent = tag ? tag.textContent.trim() : "";
+    modalTitle.textContent = selectedShoeName;
+    modalPrice.textContent = selectedShoePrice;
+    modalDesc.textContent = desc ? desc.textContent.trim() : "";
+    modalDays.textContent = days ? days.textContent.trim() : "";
+
+    shoeModal.hidden = false;
+  });
+});
+
+document.querySelectorAll("#modalSwatches .swatch-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    document
+      .querySelectorAll("#modalSwatches .swatch-btn")
+      .forEach(function (b) {
+        b.classList.remove("active");
+      });
+    btn.classList.add("active");
+    selectedShoeColor = btn.dataset.color;
+  });
+});
+
+if (modalClose) {
+  modalClose.addEventListener("click", function () {
+    shoeModal.hidden = true;
+  });
+}
+
+if (shoeModal) {
+  shoeModal.addEventListener("click", function (e) {
+    if (e.target === shoeModal) shoeModal.hidden = true;
+  });
+}
+
+if (modalOrderBtn) {
+  modalOrderBtn.addEventListener("click", function () {
+    shoeModal.hidden = true;
+    openChat();
+    sendClientMessage(
+      `Hi Maker, I'm interested in the ${selectedShoeName} (${selectedShoePrice}) in ${selectedShoeColor}. Can we discuss my size and customisation?`,
+    );
+  });
+}
 
 // ---------- Chat with the maker ----------
 // NOTE: this is the chat window itself (front end only). The maker's replies below are
@@ -221,3 +296,15 @@ if (customOrderForm) {
     }
   });
 }
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAxJFfEjzOlgu2rzTfrAdg7DYcKaSADn3A",
+  authDomain: "shu-footwear.firebaseapp.com",
+  databaseURL: "https://shu-footwear-default-rtdb.firebaseio.com",
+  projectId: "shu-footwear",
+  storageBucket: "shu-footwear.firebasestorage.app",
+  messagingSenderId: "1026196807702",
+  appId: "1:1026196807702:web:8b47a0c7b0181553929537",
+};
+firebase.initializeApp(firebaseConfig);
+window.shuChatRef = firebase.database().ref("shuChat");
