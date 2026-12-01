@@ -677,9 +677,9 @@
     <p>Unsure of your size? Follow these three quick steps and send your centimeter (cm) measurement to your maker.</p>
     
     <div class="steps-grid">
-        <div class="step-card">
+        <div class="step-box">
             <span class="step-num">01</span>
-            <h4>Trace on Paper</h4>
+            <h4>Trace Your Foot</h4>
             <p>Place a blank sheet of paper flat against a wall and stand on it with your heel touching the wall.</p>
         </div>
         <div class="step-card">
@@ -693,6 +693,57 @@
             <p>Measure from the edge of the paper to your mark in centimeters (e.g., 26.5 cm) and share it with us.</p>
         </div>
     </div>
+
+    <div class="size-table-wrap">
+                <table class="size-table">
+                    <thead>
+                        <tr>
+                            <th>Foot Length (cm)</th>
+                            <th>EU Size</th>
+                            <th>UK Size</th>
+                            <th>US Men / Women</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>24.5 cm</td>
+                            <td>39</td>
+                            <td>6</td>
+                            <td>7M / 8.5W</td>
+                        </tr>
+                        <tr>
+                            <td>25.4 cm</td>
+                            <td>40</td>
+                            <td>7</td>
+                            <td>8M / 9.5W</td>
+                        </tr>
+                        <tr>
+                            <td>26.2 cm</td>
+                            <td>41</td>
+                            <td>7.5</td>
+                            <td>8.5M / 10W</td>
+                        </tr>
+                        <tr>
+                            <td>27.0 cm</td>
+                            <td>42</td>
+                            <td>8.5</td>
+                            <td>9.5M / 11W</td>
+                        </tr>
+                        <tr>
+                            <td>27.9 cm</td>
+                            <td>43</td>
+                            <td>9.5</td>
+                            <td>10.5M / 12W</td>
+                        </tr>
+                        <tr>
+                            <td>28.7 cm</td>
+                            <td>44</td>
+                            <td>10.5</td>
+                            <td>11.5M / —</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 </section>
 
 <!-- Customer Testimonials -->
@@ -721,6 +772,7 @@
     <h2>Custom Order Request</h2>
     <p>Ready to start your pair? Submit your preferred style, leather shade, and measurements below and your maker will confirm your workshop slot.</p>
 
+    <form id="customOrderForm" class="order-form">
     <div class="form-group">
             <label for="userName">Your Name</label>
             <input type="text" id="userName" placeholder="e.g. Tunde Adeola" required>
@@ -752,16 +804,26 @@
         </div>
 
         <div class="form-group">
+                    <label for="orderBrand">Branding / Logo Request (Optional)</label>
+                    <input type="text" id="orderBrand" placeholder="e.g. Emboss initials or custom brand mark">
+                </div>
+
+        <div class="form-group">
             <label for="orderNote">Special Note for the Maker(Optional)</label>
             <input type="text" id="orderNote" placeholder="I will like a wider instep, custom sole stitching, target delivery date..........." required>
         </div>
 
+        <div class="form-group full-width"></div>
         <button type="submit" class="btn">Send Specification to Maker</button>
+      </div>
     </form>
+
+    <div id="orderConfirmation" class="order-confirmation"></div>
   </section>
 
-  <section id="Contact">
-            <h4>CONTACT US</h4>
+  <!-- Contact Section -->
+        <section id="Contact" class="panel hero">
+            <p class="eyebrow">CONTACT US</p>
             <h2>Talk to the SHU workshop</h2>
             <p>
                 Questions about sizing, leather, custom colours or delivery? Reach us on any channel below.<br>
@@ -769,17 +831,24 @@
                 your maker.
             </p>
             <hr>
-            <button>Chat with the maker</button>
+            <button id="openChat" type="button" class="btn">Chat with the maker</button>
         </section>
 
-        <!-- Added non-destructively for chat & script wiring -->
+        </main>
+
+    <footer class="site-footer">
+        &copy; 2026 SHU Handmade Footwears. Crafted to order.
+    </footer>
+
+        <!-- Floating chat button -->
 <button id="chatFab" class="chat-fab" type="button" aria-label="Open chat">💬</button>
 
+<!-- Chat Window (Human-only replies; optional Firebase sync + localStorage fallback) -->
 <div id="chat" class="chat" hidden>
   <div class="chat-header">
     <div>
       <strong>SHU Workshop</strong>
-      <span class="status">● Online</span>
+      <span class="status">● Direct to Maker</span>
     </div>
     <div class="chat-actions">
       <button id="chatClear" class="chat-clear" type="button">Clear</button>
@@ -795,7 +864,7 @@
     <button type="button">Sizing help</button>
     <button type="button">Prices</button>
   </div>
-
+ 
   <form id="chatForm" class="chat-form">
     <input id="chatInput" type="text" placeholder="Message the maker..." autocomplete="off">
     <button type="submit">Send</button>
